@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — RupeeTrack</title>
+    <meta
+      name="description"
+      content="Privacy Policy for RupeeTrack — Personal Daily Expense Tracker. All financial records remain stored locally on your device."
+    />
+    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --emerald: #10b981;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f172a;
+          --card: #1e293b;
+          --text: #f8fafc;
+          --muted: #cbd5e1;
+          --border: #334155;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        padding: 24px 16px 48px;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 24px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+        border-bottom: 2px solid var(--emerald);
+      }
+      header img {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+      }
+      h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+      .sub { margin: 2px 0 0; font-size: 0.875rem; color: var(--muted); }
+      h2 { font-size: 1.1rem; margin: 24px 0 8px; }
+      p, li { color: var(--muted); font-size: 0.95rem; }
+      ul { padding-left: 20px; }
+      a { color: var(--emerald); font-weight: 600; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .footer {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <img src="/pwa-192x192.png" alt="RupeeTrack icon" />
+        <div>
+          <h1>Privacy Policy — RupeeTrack</h1>
+          <p class="sub">Package ID: com.rupeetrack.app · Effective Date: December 23, 2026</p>
+        </div>
+      </header>
+
+      <p>
+        <strong>RupeeTrack</strong> ("Every Rupee, Every Expense, Under Control.") is built with a
+        privacy-first, offline-first architecture. This policy explains how the application handles
+        your information.
+      </p>
+
+      <h2>1. Data We Collect</h2>
+      <p>
+        <strong>We do not collect, transmit, or store any personal or financial data on external servers.</strong>
+        RupeeTrack has no required account registration, no cloud analytics trackers, no advertising
+        SDKs, and no third-party data sharing.
+      </p>
+
+      <h2>2. Local On-Device Storage</h2>
+      <ul>
+        <li>
+          All expense records, dates, categories, notes, budgets, receipt photo attachments, and app
+          preferences are saved exclusively inside your device's local database (IndexedDB / WebView
+          storage).
+        </li>
+        <li>
+          Uninstalling the app or clearing app storage will permanently delete local records unless
+          you have exported a JSON backup file beforehand.
+        </li>
+      </ul>
+
+      <h2>3. Permissions &amp; Optional Files</h2>
+      <ul>
+        <li>
+          <strong>Receipt Images:</strong> Only accessed when you explicitly pick an image from your
+          device to attach to an expense. Images are compressed and stored strictly on your device.
+        </li>
+        <li>
+          <strong>Exports &amp; Backups:</strong> CSV spreadsheets, PDF reports, and JSON backups are
+          generated locally on your device and saved only where you choose.
+        </li>
+        <li>
+          <strong>Network Access:</strong> Used only when you voluntarily check for app updates, load
+          optional Google Fonts, or share a download link. Core expense tracking works 100% offline.
+        </li>
+      </ul>
+
+      <h2>4. Data Deletion</h2>
+      <p>
+        You can delete any individual expense, clear all expense records inside
+        <strong>Settings &rarr; Clear All Data</strong>, or uninstall RupeeTrack from your Android
+        device to remove all stored data immediately.
+      </p>
+
+      <h2>5. Children's Privacy</h2>
+      <p>
+        RupeeTrack does not knowingly collect personal information from children or anyone else,
+        because all records remain strictly on the user's device.
+      </p>
+
+      <h2>6. Changes &amp; Contact</h2>
+      <p>
+        If you have questions about this Privacy Policy or RupeeTrack, contact the developer at
+        <a href="mailto:skboy8959@gmail.com">skboy8959@gmail.com</a>.
+      </p>
+
+      <div class="footer">
+        <a href="/">&larr; Back to RupeeTrack</a>
+      </div>
+    </main>
+  </body>
+</html>

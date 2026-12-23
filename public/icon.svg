@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="rtEmerald" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <mask id="rupeeCutout">
+      <rect x="0" y="0" width="1024" height="1024" fill="white"/>
+      <g fill="none" stroke="black" stroke-width="50" stroke-linecap="square" stroke-linejoin="miter">
+        <line x1="340" y1="422" x2="538" y2="422"/>
+        <line x1="340" y1="490" x2="538" y2="490"/>
+      </g>
+      <path d="M 390 422 C 495 422 495 552 384 554 L 352 554 L 496 710" fill="none" stroke="black" stroke-width="48" stroke-linecap="square" stroke-linejoin="round"/>
+      <rect x="572" y="454" width="144" height="114" rx="28" fill="black"/>
+    </mask>
+  </defs>
+  <rect x="0" y="0" width="1024" height="1024" rx="230" fill="url(#rtEmerald)"/>
+  <g mask="url(#rupeeCutout)">
+    <rect x="272" y="344" width="428" height="352" rx="46" fill="#FFFFFF"/>
+    <path d="M 272 344 C 272 310 296 292 332 292 L 620 292 Q 648 292 652 320 L 298 320 Z" fill="#FFFFFF"/>
+  </g>
+  <rect x="588" y="468" width="134" height="86" rx="22" fill="#FFFFFF"/>
+  <circle cx="628" cy="511" r="16" fill="#059669"/>
+  <circle cx="696" cy="692" r="98" fill="#047857"/>
+  <circle cx="696" cy="692" r="78" fill="#FBBF24"/>
+  <path d="M 658 692 L 684 718 L 736 664" fill="none" stroke="#0F172A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

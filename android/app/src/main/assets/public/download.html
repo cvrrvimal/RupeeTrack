@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Download RupeeTrack for Android — Official Free APK</title>
+    <meta
+      name="description"
+      content="Download RupeeTrack for Android free. Track daily expenses offline, manage budgets, view analytics, and export PDF & CSV reports."
+    />
+    <meta property="og:title" content="Download RupeeTrack for Android" />
+    <meta property="og:description" content="Every Rupee, Every Expense, Under Control. Free offline daily expense tracker APK for Android." />
+    <meta property="og:image" content="./feature-graphic-1024x500.png" />
+    <meta name="theme-color" content="#10B981" />
+    <link rel="icon" type="image/png" href="./pwa-192x192.png" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --emerald: #10b981;
+        --emerald-dark: #059669;
+        --navy: #0f172a;
+        --gold: #fbbf24;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f172a;
+          --card: #1e293b;
+          --text: #f8fafc;
+          --muted: #cbd5e1;
+          --border: #334155;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .hero {
+        background: var(--navy);
+        color: #ffffff;
+        border-bottom: 4px solid var(--emerald);
+        position: relative;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 24%;
+        height: 4px;
+        background: var(--gold);
+      }
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 20px;
+      }
+      .hero-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 36px 20px;
+      }
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        max-width: 600px;
+      }
+      .logo {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        flex-shrink: 0;
+        box-shadow: 0 12px 32px rgba(16, 185, 129, 0.25);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(1.9rem, 4vw, 2.5rem);
+        letter-spacing: -0.025em;
+        line-height: 1.1;
+      }
+      h1 span { color: var(--emerald); }
+      .tagline {
+        margin: 6px 0 2px;
+        font-size: 0.98rem;
+        color: #a7f3d0;
+        font-weight: 500;
+      }
+      .tagline-hi {
+        margin: 0;
+        font-size: 0.88rem;
+        color: #cbd5e1;
+      }
+      .meta-line {
+        margin: 10px 0 0;
+        font-size: 0.82rem;
+        color: #94a3b8;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .cta-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 240px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 22px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+      .btn:hover { opacity: 0.92; }
+      .btn-primary {
+        background: var(--emerald);
+        color: #0f172a;
+      }
+      .btn-secondary {
+        background: rgba(255,255,255,0.1);
+        color: #ffffff;
+        border: 1px solid rgba(255,255,255,0.2);
+        font-weight: 600;
+      }
+      .btn-wa { background: #16a34a; color: #fff; }
+      .btn-tg { background: #0284c7; color: #fff; }
+      .btn-ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+      }
+      .card h2 {
+        margin: 0 0 12px;
+        font-size: 1.15rem;
+        letter-spacing: -0.015em;
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 0.96rem;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        padding: 0;
+        list-style: none;
+        margin: 0;
+      }
+      .features li {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        font-size: 0.88rem;
+        font-weight: 500;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 16px;
+        margin-top: 16px;
+      }
+      @media (max-width: 720px) {
+        .two-col { grid-template-columns: 1fr; }
+        .cta-group { width: 100%; }
+      }
+      .qr-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+      .qr-box img {
+        width: 196px;
+        height: 196px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: #ffffff;
+        padding: 8px;
+      }
+      .share-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .sha-box {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.72rem;
+        word-break: break-all;
+        color: var(--muted);
+      }
+      .steps {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .steps li { margin-bottom: 8px; }
+      footer {
+        max-width: 980px;
+        margin: 20px auto 40px;
+        padding: 18px 20px 0;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      footer a { color: var(--emerald-dark); font-weight: 600; text-decoration: none; }
+      .notice {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(251, 191, 36, 0.14);
+        border: 1px solid rgba(251, 191, 36, 0.45);
+        font-size: 0.84rem;
+        color: var(--text);
+        margin-top: 14px;
+        display: none;
+      }
+      .notice a {
+        color: var(--emerald-dark);
+        font-weight: 600;
+      }
+      @media (prefers-color-scheme: dark) {
+        .notice a { color: #6ee7b7; }
+      }
+      .notice code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.82em;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: rgba(15, 23, 42, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        .notice code { background: rgba(255, 255, 255, 0.1); }
+      }
+      .status-line {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      .status-line strong { color: var(--text); }
+      .status-verified {
+        border-color: rgba(16, 185, 129, 0.45);
+        background: rgba(16, 185, 129, 0.08);
+      }
+      .status-warning {
+        border-color: rgba(251, 191, 36, 0.5);
+        background: rgba(251, 191, 36, 0.1);
+      }
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--navy);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: none;
+        z-index: 50;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="brand-row">
+          <img class="logo" src="./pwa-192x192.png" alt="RupeeTrack app icon" />
+          <div>
+            <h1>Rupee<span>Track</span></h1>
+            <p class="tagline">Every Rupee, Every Expense, Under Control.</p>
+            <p class="tagline-hi">हर रुपये का हिसाब, हर खर्च पर नियंत्रण।</p>
+            <p class="meta-line" id="version-meta">v2.0.0 · Android APK · Package: com.rupeetrack.app</p>
+          </div>
+        </div>
+
+        <div class="cta-group">
+          <a id="download-apk-btn" class="btn btn-primary" href="#" style="display:none;" rel="noopener noreferrer">
+            Download Android APK
+          </a>
+          <a id="releases-page-btn" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+            View GitHub Releases
+          </a>
+          <a id="open-app-btn" class="btn btn-primary" href="./">
+            Open Web App
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <div id="release-notice" class="notice"></div>
+
+      <div class="two-col">
+        <section class="card">
+          <h2>About RupeeTrack</h2>
+          <p class="muted">
+            RupeeTrack is a fast, private, and completely free personal daily expense tracker for
+            Android. Every expense, receipt photo, budget, and report is stored directly on your
+            device — no subscriptions, no ads, no account sign-up required, and full offline support.
+          </p>
+
+          <div id="release-status" class="status-line">
+            <strong>APK Status:</strong> Checking GitHub Releases...
+          </div>
+
+          <div class="share-row">
+            <a id="share-wa" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">
+              WhatsApp
+            </a>
+            <a id="share-tg" class="btn btn-tg" href="#" target="_blank" rel="noopener noreferrer">
+              Telegram
+            </a>
+            <button id="copy-link-btn" class="btn btn-ghost" type="button">
+              Copy Download Link
+            </button>
+          </div>
+
+          <div id="sha-container" class="sha-box" style="display:none;"></div>
+        </section>
+
+        <section class="card qr-box">
+          <h3>Scan to Download</h3>
+          <img src="./download-qr.png" alt="QR code to open the RupeeTrack download page" />
+          <p class="muted">Open with any Android phone camera to download &amp; install RupeeTrack.</p>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top: 16px;">
+        <h2>Key Features</h2>
+        <ul class="features">
+          <li>100% Offline Expense Tracking</li>
+          <li>22 Built-In + Custom Categories</li>
+          <li>Date, Month &amp; Year Calendars</li>
+          <li>Visual Spending Charts &amp; Analytics</li>
+          <li>Monthly Budget Progress Targets</li>
+          <li>Printable PDF &amp; Excel CSV Exports</li>
+          <li>Receipt Photo Attachments (Local)</li>
+          <li>JSON Data Backup &amp; Safe Restore</li>
+          <li>English &amp; Hindi Language Support</li>
+          <li>Light Mode &amp; Deep Navy Dark Mode</li>
+        </ul>
+      </section>
+
+      <div class="grid">
+        <section class="card">
+          <h2>How to Install on Android</h2>
+          <ol class="steps">
+            <li>Tap <strong>Download Android APK</strong> above to save <code>RupeeTrack-release.apk</code>.</li>
+            <li>Open the downloaded file from your notification bar or <strong>Files → Downloads</strong>.</li>
+            <li>If Android asks, tap <strong>Settings → Allow from this source</strong> for your browser or file manager.</li>
+            <li>Tap <strong>Install</strong>, then launch <strong>RupeeTrack</strong> from your home screen or app drawer.</li>
+          </ol>
+        </section>
+
+        <section class="card">
+          <h2>How Future Updates Work</h2>
+          <ol class="steps">
+            <li>When a newer APK is published on GitHub Releases, RupeeTrack displays an <strong>Update Available</strong> banner inside the app.</li>
+            <li>Download the new signed APK from this official page (updates never install silently).</li>
+            <li>Tap the new APK and choose <strong>Update</strong> — all existing expenses, categories, and settings remain safely preserved.</li>
+            <li>For extra safety, export a JSON backup anytime from <strong>Settings → Backup &amp; Restore</strong>.</li>
+          </ol>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <span>© 2026 RupeeTrack · Free Direct Android Distribution (Zero Hosting Fees)</span>
+      <div style="display:flex; gap:16px;">
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="./">Open App</a>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast">Link copied to clipboard!</div>
+
+    <script>
+      (function () {
+        // Auto-injected during GitHub Pages deploy, or passed via ?repo=owner/repo
+        var configuredRepo = "__GITHUB_REPO__";
+        var params = new URLSearchParams(window.location.search);
+        var queryRepo = params.get("repo");
+        var repo = (queryRepo && /^[\w.-]+\/[\w.-]+$/.test(queryRepo))
+          ? queryRepo
+          : (configuredRepo && configuredRepo.indexOf("__GITHUB") === -1 ? configuredRepo : "");
+
+        var apkBtn = document.getElementById("download-apk-btn");
+        var releasesBtn = document.getElementById("releases-page-btn");
+        var openAppBtn = document.getElementById("open-app-btn");
+        var statusEl = document.getElementById("release-status");
+        var metaEl = document.getElementById("version-meta");
+        var shaEl = document.getElementById("sha-container");
+        var noticeEl = document.getElementById("release-notice");
+        var waBtn = document.getElementById("share-wa");
+        var tgBtn = document.getElementById("share-tg");
+        var copyBtn = document.getElementById("copy-link-btn");
+        var toastEl = document.getElementById("toast");
+
+        var pageUrl = window.location.href.split("#")[0];
+        var activeDownloadUrl = "";
+        var defaultShareText = "Check out RupeeTrack — free offline daily expense tracker: " + pageUrl;
+        waBtn.href = "https://wa.me/?text=" + encodeURIComponent(defaultShareText);
+        tgBtn.href = "https://t.me/share/url?url=" + encodeURIComponent(pageUrl) + "&text=" + encodeURIComponent("RupeeTrack — Daily Expense Tracker");
+
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.style.display = "block";
+          setTimeout(function () { toastEl.style.display = "none"; }, 2200);
+        }
+
+        function setStatus(label, detail, tone) {
+          statusEl.textContent = "";
+          var strong = document.createElement("strong");
+          strong.textContent = label + ": ";
+          statusEl.appendChild(strong);
+          statusEl.appendChild(document.createTextNode(detail));
+          statusEl.className = "status-line" + (tone ? " status-" + tone : "");
+        }
+
+        function clearAndShowNotice(builder) {
+          noticeEl.textContent = "";
+          builder(noticeEl);
+          noticeEl.style.display = "block";
+        }
+
+        function appendCode(parent, text) {
+          var code = document.createElement("code");
+          code.textContent = text;
+          parent.appendChild(code);
+        }
+
+        copyBtn.addEventListener("click", function () {
+          var target = activeDownloadUrl || pageUrl;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(target).then(function () {
+              showToast(activeDownloadUrl ? "Direct APK link copied!" : "Download page link copied!");
+            }).catch(function () {
+              showToast("Copy failed — copy URL from address bar");
+            });
+          } else {
+            showToast("Copy failed — copy URL from address bar");
+          }
+        });
+
+        if (repo) {
+          var releasesPageUrl = "https://github.com/" + repo + "/releases";
+          var latestPageUrl = "https://github.com/" + repo + "/releases/latest";
+          var manifestUrl = "https://github.com/" + repo + "/releases/latest/download/latest.json?t=" + Date.now();
+          releasesBtn.href = latestPageUrl;
+
+          fetch(manifestUrl, { cache: "no-store" })
+            .then(function (res) {
+              if (res.status === 404) return { missing: true };
+              if (!res.ok) return { errorStatus: res.status };
+              return res.json().then(function (data) { return { data: data }; });
+            })
+            .then(function (result) {
+              if (result && result.missing) {
+                setStatus("APK Status", "Not published yet for " + repo, "warning");
+                releasesBtn.href = releasesPageUrl;
+                releasesBtn.style.display = "inline-flex";
+                clearAndShowNotice(function (box) {
+                  var title = document.createElement("strong");
+                  title.textContent = "Release APK not published yet. ";
+                  box.appendChild(title);
+                  box.appendChild(document.createTextNode("Push tag "));
+                  appendCode(box, "v2.0.0");
+                  box.appendChild(document.createTextNode(" in "));
+                  appendCode(box, repo);
+                  box.appendChild(document.createTextNode(" to build and host "));
+                  appendCode(box, "RupeeTrack-release.apk");
+                  box.appendChild(document.createTextNode(" publicly. "));
+                  var link = document.createElement("a");
+                  link.href = releasesPageUrl;
+                  link.target = "_blank";
+                  link.rel = "noopener noreferrer";
+                  link.textContent = "Open GitHub Releases";
+                  box.appendChild(link);
+                });
+                return;
+              }
+              if (result && result.errorStatus) {
+                setStatus("APK Status", "Could not verify release (HTTP " + result.errorStatus + ").", "warning");
+                releasesBtn.style.display = "inline-flex";
+                return;
+              }
+              var data = result && result.data;
+              if (!data || !data.apkUrl || !/^https:\/\//.test(data.apkUrl)) {
+                setStatus("APK Status", "Release manifest missing APK URL.", "warning");
+                releasesBtn.style.display = "inline-flex";
+                return;
+              }
+
+              var sizeText = data.fileSizeLabel ? (" · " + data.fileSizeLabel) : "";
+              var signingLabel = data.signed === true
+                ? "Signed Release APK"
+                : (data.signed === false ? "Test Build (Debug-Signed)" : "Android APK");
+              metaEl.textContent = "v" + data.version + sizeText + " · " + signingLabel + (data.releasedAt ? " · " + data.releasedAt : "");
+              activeDownloadUrl = data.apkUrl;
+              apkBtn.href = data.apkUrl;
+              apkBtn.textContent = "Download APK v" + data.version + (data.fileSizeLabel ? " (" + data.fileSizeLabel + ")" : "");
+              apkBtn.style.display = "inline-flex";
+              openAppBtn.className = "btn btn-secondary";
+              releasesBtn.style.display = "inline-flex";
+
+              if (data.signed === true) {
+                setStatus("APK Status", "Verified Signed Release APK v" + data.version + " — ready to download without a GitHub account.", "verified");
+              } else if (data.signed === false) {
+                setStatus("APK Status", "Test Build (Debug-Signed) v" + data.version + ". Add keystore secrets in GitHub for a signed release APK.", "warning");
+              } else {
+                setStatus("APK Status", "Release APK v" + data.version + " ready for direct download.", "verified");
+              }
+
+              if (data.sha256) {
+                shaEl.textContent = "SHA-256: " + data.sha256;
+                shaEl.style.display = "block";
+              }
+              var shareMsg = "Download RupeeTrack v" + data.version + " Android APK (Free, Offline): " + pageUrl;
+              waBtn.href = "https://wa.me/?text=" + encodeURIComponent(shareMsg);
+            })
+            .catch(function () {
+              setStatus("APK Status", "Could not verify automatically (browser network/CORS). Check GitHub Releases directly.", "warning");
+              releasesBtn.style.display = "inline-flex";
+              clearAndShowNotice(function (box) {
+                box.appendChild(document.createTextNode("Direct release verification is unavailable right now for "));
+                appendCode(box, repo);
+                box.appendChild(document.createTextNode(". "));
+                var link = document.createElement("a");
+                link.href = latestPageUrl;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "Open GitHub Releases to download directly";
+                box.appendChild(link);
+              });
+            });
+        } else {
+          fetch("./version.json", { cache: "no-store" })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+              if (data && data.version) {
+                metaEl.textContent = "v" + data.version + " (Build " + (data.buildNumber || 4) + ") · Package: com.rupeetrack.app";
+              }
+            })
+            .catch(function () {});
+
+          setStatus("APK Status", "GitHub Releases not linked yet — APK download button activates automatically once published.", "warning");
+          clearAndShowNotice(function (box) {
+            var title = document.createElement("strong");
+            title.textContent = "GitHub Releases not linked yet. ";
+            box.appendChild(title);
+            box.appendChild(document.createTextNode("Push this project to a public GitHub repository, enable GitHub Pages (Source: GitHub Actions), and publish tag "));
+            appendCode(box, "v2.0.0");
+            box.appendChild(document.createTextNode(" to activate the real "));
+            appendCode(box, "RupeeTrack-release.apk");
+            box.appendChild(document.createTextNode(" download button. In the meantime, use "));
+            var appLink = document.createElement("a");
+            appLink.href = "./";
+            appLink.textContent = "Open Web App";
+            box.appendChild(appLink);
+            box.appendChild(document.createTextNode(" to install RupeeTrack on your phone right away."));
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

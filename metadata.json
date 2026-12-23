@@ -1,0 +1,6 @@
+{
+  "name": "Personal Expense Manager",
+  "description": "Every Rupee, Every Expense, Under Control. Track daily expenses, analyze category-wise and date-wise spending, and export reports effortlessly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,85 @@
+import {
+  Baby,
+  Briefcase,
+  Car,
+  Carrot,
+  Clapperboard,
+  Coffee,
+  Cpu,
+  Droplets,
+  Dumbbell,
+  Fuel,
+  Gift,
+  GraduationCap,
+  HeartPulse,
+  Home,
+  Laptop,
+  Milk,
+  MoreHorizontal,
+  Music,
+  PawPrint,
+  Plane,
+  Scissors,
+  Shield,
+  ShoppingBag,
+  ShoppingBasket,
+  Smartphone,
+  Tag,
+  TrainFront,
+  Truck,
+  Users,
+  UtensilsCrossed,
+  Wallet,
+  Wifi,
+  Wrench,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  ShoppingBasket,
+  Carrot,
+  Milk,
+  Fuel,
+  Truck,
+  Wrench,
+  Zap,
+  Droplets,
+  Smartphone,
+  Wifi,
+  Laptop,
+  Cpu,
+  HeartPulse,
+  GraduationCap,
+  ShoppingBag,
+  UtensilsCrossed,
+  TrainFront,
+  Home,
+  Scissors,
+  Users,
+  Clapperboard,
+  MoreHorizontal,
+  Coffee,
+  Gift,
+  Briefcase,
+  Plane,
+  Car,
+  Shield,
+  Wallet,
+  Music,
+  Dumbbell,
+  PawPrint,
+  Baby,
+  Tag,
+};
+
+interface CategoryIconProps {
+  name: string;
+  className?: string;
+  strokeWidth?: number;
+}
+
+export function CategoryIcon({ name, className = 'w-4 h-4', strokeWidth = 1.9 }: CategoryIconProps) {
+  const Icon = ICON_MAP[name] || Tag;
+  return <Icon className={className} strokeWidth={strokeWidth} aria-hidden="true" />;
+}

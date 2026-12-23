@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="rtEmeraldFull" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed background for Android maskable / adaptive launcher icons -->
+  <rect x="0" y="0" width="1024" height="1024" fill="url(#rtEmeraldFull)"/>
+
+  <!-- Centered within 66% safe zone -->
+  <g transform="translate(512 512) scale(0.72) translate(-512 -512)">
+    <rect x="200" y="292" width="600" height="472" rx="92" fill="none" stroke="#FFFFFF" stroke-width="54" stroke-linejoin="round"/>
+    <path d="M 272 292 L 620 202 Q 668 190 688 238 L 708 292" fill="none" stroke="#FFFFFF" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="56" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="382" y1="418" x2="626" y2="418"/>
+      <line x1="382" y1="496" x2="626" y2="496"/>
+      <path d="M 432 418 C 562 418 574 566 432 574 L 392 574 L 568 688"/>
+    </g>
+    <circle cx="748" cy="712" r="120" fill="#0F172A"/>
+    <circle cx="748" cy="712" r="96" fill="#FBBF24"/>
+    <path d="M 702 712 L 734 744 L 798 678" fill="none" stroke="#0F172A" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
