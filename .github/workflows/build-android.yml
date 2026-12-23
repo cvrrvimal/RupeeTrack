@@ -20,7 +20,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+
+      - name: Setup Bun (project package manager)
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
 
       - name: Setup Java 17 (Temurin)
         uses: actions/setup-java@v4
@@ -31,12 +35,29 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install dependencies and build web bundle
+      - name: Install dependencies (lockfile-aware)
+        run: |
+          if [ -f bun.lock ] || [ -f bun.lockb ]; then
+            echo "Detected Bun lockfile — installing with bun..."
+            bun install --frozen-lockfile || bun install
+          elif [ -f package-lock.json ]; then
+            echo "Detected npm lockfile — installing with npm..."
+            npm ci || npm install --no-audit --no-fund
+          elif [ -f pnpm-lock.yaml ]; then
+            echo "Detected pnpm lockfile — installing with pnpm..."
+            corepack enable && pnpm install --frozen-lockfile
+          elif [ -f yarn.lock ]; then
+            echo "Detected Yarn lockfile — installing with yarn..."
+            corepack enable && yarn install --frozen-lockfile
+          else
+            echo "No lockfile detected — installing with bun..."
+            bun install
+          fi
+
+      - name: Build web bundle
         env:
           VITE_GITHUB_REPO: ${{ github.repository }}
-        run: |
-          npm ci || npm install
-          npm run build
+        run: npm run build
 
       - name: Sync Capacitor Android project
         run: npx cap sync android
@@ -47,7 +68,11 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > android/app/rupeetrack-release.jks
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > android/app/rupeetrack-release.jks
+            if [ ! -s android/app/rupeetrack-release.jks ]; then
+              echo "ERROR: Decoded release keystore is empty. Check KEYSTORE_BASE64 secret."
+              exit 1
+            fi
             echo "signed=true" >> "$GITHUB_OUTPUT"
           else
             echo "signed=false" >> "$GITHUB_OUTPUT"
@@ -75,6 +100,22 @@ jobs:
           ./gradlew assembleDebug
           cp app/build/outputs/apk/debug/app-debug.apk ../RupeeTrack-release.apk
 
+      - name: Verify built APK file and signature
+        run: |
+          APK_FILE="RupeeTrack-release.apk"
+          if [ ! -s "$APK_FILE" ]; then
+            echo "ERROR: $APK_FILE is missing or empty!"
+            exit 1
+          fi
+          ls -lh "$APK_FILE"
+          file "$APK_FILE" || true
+          APKSIGNER=$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -name apksigner 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --verbose "$APK_FILE"
+          else
+            jarsigner -verify "$APK_FILE"
+          fi
+
       - name: Generate latest.json update manifest (version, size, SHA-256)
         env:
           REPO: ${{ github.repository }}
@@ -85,10 +126,10 @@ jobs:
           BYTES=$(stat -c%s "$APK_FILE")
           MB=$(awk "BEGIN { printf \"%.2f\", $BYTES / (1024 * 1024) }")
           SHA256=$(sha256sum "$APK_FILE" | awk '{print $1}')
-          VERSION="${TAG#v}"
-          if [ "$VERSION" = "main" ] || [ -z "$VERSION" ]; then
-            VERSION=$(node -p "require('./public/version.json').version")
-          fi
+          case "$TAG" in
+            v[0-9]*) VERSION="${TAG#v}" ;;
+            *) VERSION=$(node -p "require('./public/version.json').version") ;;
+          esac
           VCODE=$(node -p "require('./public/version.json').buildNumber || 1")
           NOTES=$(node -p "JSON.stringify(require('./public/version.json').notes || 'Bug fixes and improvements.')")
           DATE=$(date -u +"%Y-%m-%d")
