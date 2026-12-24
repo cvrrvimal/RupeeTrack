@@ -9,8 +9,7 @@ on:
 permissions:
   contents: write
 
-jobs:
-  build-android:
+jobs
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
